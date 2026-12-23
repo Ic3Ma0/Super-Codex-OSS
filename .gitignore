@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+.scratch/
+.env
+.env.*
+.venv/
+*.sqlite3*
+*.db
+*.pem
+*.key
+*.log
+*.jsonl

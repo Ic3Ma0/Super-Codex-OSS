@@ -1,0 +1,4 @@
+interface:
+  display_name: "Super-Codex 总指挥"
+  short_description: "检查项目接入状态，协调多会话并行开发、独立审查与交付验收"
+  default_prompt: "使用 $super-codex 检查当前项目的接入状态，告诉我下一步能做什么，先不派单。"

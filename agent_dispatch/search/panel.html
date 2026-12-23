@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>项目黑板 · 本地快照</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1350px;background:#f3f3ed;color:#192e2c;font:15px/1.65 system-ui}header,nav,main{display:flex;gap:12px;align-items:center}header{justify-content:space-between}h1{font-size:30px;letter-spacing:-1px;margin:0}small,footer{color:#516966;font-size:13px}nav{margin:24px 0;flex-wrap:wrap}input,select,button{font:inherit;color:inherit;background:#fff;border:1px solid #ccd5ce;border-radius:9px;padding:10px;cursor:pointer}input{flex:1;min-width:180px}main{align-items:flex-start;gap:20px}section{flex:4;overflow:auto;max-height:70vh}article{flex:5;padding:28px;background:white;border-radius:16px;overflow-wrap:anywhere}section button{display:block;width:100%;text-align:left;margin-bottom:6px;border-color:transparent;padding:13px 16px}button:hover{border-color:#267865}button.active{background:#164e46;color:white}.active small{color:#cdf1e3}b{display:block}h2{line-height:1.4;margin:10px 0}h3{margin:20px 0 4px;font-size:13px;color:#49655b}article button{padding:4px 10px;font-size:13px;margin:3px}footer{margin-top:18px}code{font-size:13px}.warn{color:#9b421a}@media(max-width:720px){main{display:block}section{max-height:36vh}article{margin-top:14px;padding:16px}}
+</style>
+<header><div><small>SUPER-CODEX　/　离线知识库</small><h1>项目黑板</h1></div><div id="count"></div></header>
+<aside id="health"></aside>
+<nav><input type="search" placeholder="查主题、路径、任务、记录 ID" aria-label="搜索"><select aria-label="类别"></select><select aria-label="状态"></select><select aria-label="反馈"></select></nav>
+<main><section></section><article></article></main>
+<footer>只读快照 · 不联网 · 热度按导出时的上下文计算。曝光仅代表进入摘要。更改决定与登记反馈请使用项目授权入口。</footer>
+<script>
+const data=__NOTES__, $=s=>document.querySelector(s),pane=$('article'),list=$('section'),[layer,state,action]=document.querySelectorAll('select')
+const names={seen:'曝光',adopt:'采用',correct:'纠正',verify:'验证',reuse:'复用'}
+function el(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+const health=__HEALTH__,summary=$('#health')
+if(health){
+ const issues=health.attention, uncertain=health.pending_or_unknown
+ el(summary,'p',`最后记录 ${health.last_event_at||'未知'}　·　待核 ${issues.length}　·　后续动作待确认 ${uncertain.length}`)
+ for(const row of issues.filter(r=>r.reason==='decision'))el(summary,'b',row.id+'　'+row.needs_user)
+ const details=el(summary,'details','')
+ el(details,'summary','查看验收、依赖与资源保护')
+ for(const row of issues)el(details,'div',[row.id,row.phase,row.reason,...row.blocked_by,row.head?.slice(0,10),row.local_review?'有本地核对，交付时复验':'尚缺核对'].filter(Boolean).join('　'))
+ for(const row of health.independent_reviews)el(details,'div',`${row.id}　独立复核第 ${row.attempt} 轮　${row.phase}　交付时复验`)
+ for(const row of uncertain)el(details,'div',`${row.id}　事件 ${row.version}　${row.kind}　${row.status}`)
+ for(const [k,v] of Object.entries(health.database_bytes))el(details,'div',k+'　'+v.toLocaleString()+' 字节')
+ for(const row of health.resource_ownership)el(details,'div',row.task+'　工作树保留 · '+(row.active?'任务在途':'尚未确认归属和可恢复性'))
+ el(details,'small','预估可回收与实际释放量均未核实')
+}else el(summary,'small','台账状态待核，当前仅显示黑板')
+function filter(sel,title,values){sel.add(new Option(title,''));for(const v of new Set(values))sel.add(new Option(names[v]||v,v));sel.onchange=draw}
+filter(layer,'全部类别',data.map(n=>n.Layer));filter(state,'全部状态',data.map(n=>n.State));filter(action,'全部反馈',Object.keys(names))
+function show(n){
+ pane.replaceChildren()
+ for(const b of list.children)b.classList.toggle('active',b.dataset.id===n.ID)
+ const tag=el(pane,'small',[n.Layer,n.State,n.Heat,n.ID].join('　·　'))
+ if(n.State.includes('待核'))tag.className='warn'
+ el(pane,'h2',n.Topic);el(pane,'p',n.Text);el(pane,'small',n.Why)
+ el(pane,'h3','适用范围与来源')
+ for(const v of [n.Scope,n.Source,n.Task,n.Event?'事件 '+n.Event:'',n.Head,n.File,...(n.Stamp||[]),...(n.Deps||[]).map(k=>'依赖 '+k)])if(v)el(pane,'div',v)
+ el(pane,'h3','关联与替代')
+ const links=[...(n.Links||[]),...data.filter(x=>x.Replaces===n.ID).map(x=>'后继 '+x.ID)]
+ if(n.Replaces)links.unshift('替代 '+n.Replaces)
+ if(!links.length)el(pane,'small','没有直接关联')
+ for(const l of links){const [rel,id]=l.split(' '),x=data.find(x=>x.ID===id);if(x)el(pane,'button',rel+' · '+x.Topic).onclick=()=>show(x)}
+ el(pane,'h3','反馈');el(pane,'div',Object.keys(names).map(k=>names[k]+' '+(n.Feedback[k]||0)).join('　'))
+}
+function draw(){
+ list.replaceChildren();pane.replaceChildren()
+ const q=$('input').value.toLowerCase()
+ const rows=data.filter(n=>(!layer.value||layer.value===n.Layer)&&(!state.value||state.value===n.State)&&(!action.value||n.Feedback[action.value])&&[n.Topic,n.Scope,n.ID,n.Task,n.Text,n.Why,n.File,n.Head].join(' ').toLowerCase().includes(q))
+ $('#count').textContent=rows.length+' / '+data.length+' 条'
+ for(const n of rows){const b=el(list,'button','');b.dataset.id=n.ID;el(b,'small',n.Layer+'　·　'+n.State);el(b,'b',n.Topic);b.onclick=()=>show(n)}
+ if(rows.length)show(rows[0]);else el(pane,'p','没有匹配的记录')
+}
+$('input').oninput=draw;draw()
+</script></html>
