@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="584" viewBox="0 0 1080 584" font-family="Arial, PingFang SC, sans-serif">
+<title>Super-Codex 2.0 · 从产品需求到交付验收</title>
+<defs>
+<radialGradient id="sky" cx=".22" cy=".6" r=".66"><stop stop-color="#14346b"/><stop offset="1" stop-color="#090e1c"/></radialGradient>
+<linearGradient id="glass" x2="0.85" y2="1"><stop stop-color="#265697"/><stop offset="1" stop-color="#101c3b"/></linearGradient>
+<linearGradient id="main" x2="0.9" y2="0.7"><stop stop-color="#95f9ff"/><stop offset=".45" stop-color="#459dff"/><stop offset="1" stop-color="#4a4cf6"/></linearGradient>
+<pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#a8ceff" opacity=".24"/></pattern>
+<filter id="glow" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="12"/></filter>
+<path id="tile" d="M-157 -8 L-15 -75 Q0 -82 15 -75 L157 -8 Q174 0 157 8 L15 75 Q0 82 -15 75 L-157 8 Q-174 0 -157 -8Z"/>
+</defs>
+<rect width="1080" height="584" rx="24" fill="url(#sky)"/>
+<rect x="22" y="139" width="421" height="420" fill="url(#dots)"/>
+<text x="49" y="82" fill="white" font-size="54" font-weight="700" letter-spacing="-2">Super-Codex <tspan fill="#86ceff">2.0</tspan></text>
+<text x="1025" y="76" text-anchor="end" fill="#cee2ff" font-size="24" font-weight="500">Codex 桌面端的多 Agent 协作工具</text>
+<path d="M50 116H1030" stroke="#33425b"/>
+<path d="M74 345V463M406 345V463M240 203V449" stroke="#85d7ff" stroke-dasharray="4 6"/>
+
+<g transform="translate(240 455)">
+<use href="#tile" y="14" fill="#76b8ff" opacity=".37" filter="url(#glow)"/>
+<use href="#tile" y="12" fill="#172e72" stroke="#76b8ff" stroke-opacity="0.55" stroke-width="1.6"/>
+<use href="#tile" y="6" fill="#172e72" stroke="#76b8ff" stroke-opacity="0.55" stroke-width="1.6"/>
+<use href="#tile" y="0" fill="url(#glass)" stroke="#76b8ff" stroke-opacity="1" stroke-width="1.6"/>
+</g>
+<g transform="translate(240 339)">
+<use href="#tile" y="14" fill="#a4ecff" opacity=".37" filter="url(#glow)"/>
+<use href="#tile" y="12" fill="#172e72" stroke="#a4ecff" stroke-opacity="0.55" stroke-width="1.6"/>
+<use href="#tile" y="6" fill="#172e72" stroke="#a4ecff" stroke-opacity="0.55" stroke-width="1.6"/>
+<use href="#tile" y="0" fill="url(#main)" stroke="#a4ecff" stroke-opacity="1" stroke-width="1.6"/>
+</g>
+<g stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M219 442l-18 13 18 13m42-26 18 13-18 13M248 435l-16 40" stroke="#93d8ff"/>
+<path d="M200 342H215C234 342 232 318 251 318H276M215 342H276M215 342C234 342 232 366 251 366H276" stroke-width="4"/>
+<g fill="#fff" stroke="none"><circle cx="200" cy="342" r="7"/><circle cx="276" cy="318" r="6"/><circle cx="276" cy="342" r="6"/><circle cx="276" cy="366" r="6"/></g>
+<g transform="translate(0 -10)"><circle cx="240" cy="207" r="47" stroke="#7ad9ff" stroke-width="1.6" fill="#13294c"/>
+<circle cx="240" cy="197" r="11" stroke-width="3.5"/><path d="M218 228C219 206 261 206 262 228" stroke-width="3.5"/></g>
+</g>
+<path d="M287 197H485" stroke="#75bfff" stroke-opacity=".74"/><circle cx="485" cy="197" r="4" fill="#82d4ff"/>
+<text x="517" y="193" font-size="29" font-weight="bold" fill="#f0f6ff">你</text>
+<text x="517" y="233" font-size="21" fill="#c6d8f1" xml:space="preserve">提出需求   ·   确定验收标准   ·   体验反馈</text>
+<path d="M406 339H485" stroke="#75bfff" stroke-opacity=".74"/><circle cx="485" cy="339" r="4" fill="#82d4ff"/>
+<text x="517" y="335" font-size="29" font-weight="bold" fill="#88deff">Super-Codex 总指挥</text>
+<text x="517" y="375" font-size="21" fill="#c6d8f1" xml:space="preserve">拆分任务   ·   并行调度   ·   独立审查   ·   交付验收</text>
+<path d="M406 455H485" stroke="#75bfff" stroke-opacity=".74"/><circle cx="485" cy="455" r="4" fill="#82d4ff"/>
+<text x="517" y="451" font-size="29" font-weight="bold" fill="#f0f6ff">Codex 桌面端</text>
+<text x="517" y="491" font-size="21" fill="#c6d8f1" xml:space="preserve">会话管理   ·   模型推理   ·   代码执行   ·   工具调用</text>
+</svg>
