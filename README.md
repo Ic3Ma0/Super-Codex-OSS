@@ -1,15 +1,39 @@
+<div align="center">
+
+<img src="docs/readme/mark.svg" width="88" height="88" alt="Super-Codex" />
+
+### Super-Codex
+
+**一个对话，指挥多个 Codex Agent。**
+
+你说想做什么，总指挥拆分任务、安排并行开发，再把审查和验收结果带回同一个对话。
+
+[![Codex Desktop](https://img.shields.io/badge/Codex-Desktop-25292e?logo=apple&logoColor=white)](docs/quickstart.md#桌面连接)
+[![Super-Codex 2.0](https://img.shields.io/badge/Super--Codex-2.0-16a394)](GUIDE.md)
+[![License MIT](https://img.shields.io/badge/license-MIT-25292e)](LICENSE)
+
+[**快速开始**](#快速开始) &nbsp;·&nbsp; [使用指南](docs/quickstart.md) &nbsp;·&nbsp; [调度手册](GUIDE.md) &nbsp;·&nbsp; [架构图](docs/readme/architecture.png)
+
+<br />
+
 <picture>
-  <source media="(max-width: 600px)" srcset="docs/readme/architecture-mobile.png">
-  <img width="100%" src="docs/readme/architecture.png" alt="Super-Codex 2.0 架构图。你提出需求，总指挥拆分任务、调度 Agent、安排审查与验收。Codex 桌面端提供会话、推理、代码执行和工具调用。">
+  <source media="(max-width: 600px)" srcset="docs/readme/session-mobile.jpg">
+  <img src="docs/readme/session.jpg" width="100%" alt="协作示意图。总指挥汇总书架入口和备份合并两项任务，说明复审结果和待验收场景。">
 </picture>
 
-<p align="center">
-  <a href="#快速开始">快速开始</a> · <a href="#一次产品迭代">迭代示例</a> · <a href="#智能路由">智能路由</a> · <a href="GUIDE.md">调度手册</a>
-</p>
+<sub>Codex 桌面端协作示例 · 阅读应用的「继续阅读」功能，界面为示意图</sub>
 
-**在一个 Codex 对话里，带多个 Agent 做完一次产品迭代。**
+</div>
 
-Super-Codex 让当前会话担任总指挥。你在这里提需求、改细节、看验收结果。总指挥把可以并行的工作分给独立会话，每个 Agent 在自己的 Git 工作树里开发和测试，最后逐项整合、复测。
+## 一次需求，多个 Agent 怎么配合？
+
+> 从书架点一下就能接着读。导入旧备份时，别把我读到的位置覆盖了。
+
+**分头开发。** 总指挥把书架入口交给一个 Agent，把备份合并交给另一个。两个会话各自在独立的 Git 工作树里修改和测试。试用时发现长书名挤掉了章节？在原对话里说一声，总指挥会优先把反馈交回负责书架的 Agent。
+
+**按风险审查。** 启用智能路由后，总指挥会根据实际改动重新评估风险。书架交互需要检查长书名和空书架。涉及阅读进度写入时，独立审查者先想出可能失败的场景，再读代码。发现明确缺陷，就交回原作者修正并复审。
+
+**合在一起验收。** 本地读到第 12 章，导入停在第 3 章的旧备份，再从书架点「继续阅读」。只有实际打开第 12 章，才能确认这条需求通过。代码提交、审查结论和项目验收分别记录，缺少证据的部分会标为待验。
 
 ## 快速开始
 
@@ -31,31 +55,7 @@ git clone https://github.com/Ic3Ma0/Super-Codex-OSS.git Super-Codex
 
 [配置环境](docs/quickstart.md#从源码开始) · [安装总指挥 Skill](docs/quickstart.md#接入总指挥-skill) · [第一次派单](docs/quickstart.md#第一次派单)
 
-## 一次产品迭代
-
-假设你在做一款阅读应用。项目接入后，你可以这样发起一次迭代。
-
-> 我想从书架一步回到上次读的位置。另外，导入旧备份时别覆盖我现在的阅读进度。可以安排开发和独立复核，先不发布。
-
-| 总指挥的安排 | 执行者要验证什么 |
-| --- | --- |
-| **Agent A · 书架入口** | 有阅读记录时显示「继续阅读」，新用户直接看到书架。 |
-| **Agent B · 进度合并** | 本地读到第 12 章，导入第 3 章的旧备份后，进度仍是第 12 章。 |
-| **整合后验收** | 导入旧备份，回到书架，点「继续阅读」，确认打开的是第 12 章。 |
-
-试用时发现书名挤掉了章节？直接在原对话里说「长书名可以截断，章节要一直看得见」。总指挥会优先让原执行者跟进，进度合并任务可以继续。
-
-## 智能路由
-
-启用智能路由后，总指挥先根据需求和文件范围安排检查，再根据**实际代码改动**重新评估风险。原本只想改文案，如果改动涉及数据写入，也可能升级为独立审查。
-
-| 改动示例 | 检查方式 |
-| --- | --- |
-| 修改按钮文案 | 核对执行者的自测记录。 |
-| 调整书架交互 | 补验长书名、空书架等不同场景。 |
-| 修改进度写入规则 | 独立审查者先根据需求和原代码列出可能出错的场景，再看实现，逐条核对。发现明确缺陷时，交回原作者修正并复审。 |
-
-**审查通过后，还要验收整合后的项目。** 总指挥分别记录提交、审查结论和验收结果。缺少关键证据时保留待验状态。各项目可按自己的构建和测试方式[配置验收流程](docs/quickstart.md#项目适配与测试)。
+## 常见问题
 
 <details>
 <summary>会话中断或没有收到回执怎么办？</summary>
@@ -79,4 +79,4 @@ git clone https://github.com/Ic3Ma0/Super-Codex-OSS.git Super-Codex
 
 Super-Codex 是独立的第三方开源项目，与 OpenAI 无隶属关系，也未获其官方背书。桌面协议可能随版本变化，首次使用或升级后请[检查桌面连接](docs/quickstart.md#桌面连接)。真实派单会将任务材料交给 Codex 处理，并消耗账户用量。请勿提供凭据或无权共享的内容。
 
-[MIT 许可证](LICENSE) · [架构图源文件](docs/readme/architecture.svg) · [完整调度手册](GUIDE.md)
+[MIT 许可证](LICENSE) · [项目适配与测试](docs/quickstart.md#项目适配与测试) · [完整调度手册](GUIDE.md)
